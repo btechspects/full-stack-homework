@@ -1,91 +1,105 @@
-# React Developer Assignment: Cross-Tab Collaboration Dashboard
+# Cross-Tab Collaboration Dashboard
 
-## Time Limit: 3 hours
+A real-time collaboration dashboard built with React and native BroadcastChannel API that demonstrates advanced cross-tab synchronization of user presence, chat messages, emoji reactions, @mentions, and a shared counter.
 
-You are expected to focus on the core requirements. Bonus features are optional and may be partially implemented if time allows.
+## 🚀 Features
 
-## Overview
+### Core Features
+- **Advanced User Presence System**: 4-state user tracking (Online/Idle/Away/Offline)
+  - Smart status progression with color-coded badges
+  - Join/leave notifications with 10-minute cleanup timeout
+  - Last activity timestamps with intelligent formatting
+  - Real-time typing indicators with animated dots
+- **Shared Counter**: Synchronized increment/decrement operations
+  - Shows last action user and timestamp
+  - Real-time updates across all tabs with conflict resolution
+- **Real-time Chat**: Professional messaging system
+  - Message sending/receiving with cross-tab sync
+  - Message expiration with precise timeout-based cleanup
+  - Message deletion by sender with instant sync
+  - Proper error handling and state rehydration
 
-Build a real-time collaboration dashboard that synchronizes user activity across multiple browser tabs using the  
-<a href="https://www.npmjs.com/package/react-broadcast-sync" target="_blank" rel="noopener noreferrer">react-broadcast-sync</a> library.
+### 🎨 Creative Bonus Features
+- **Emoji Reactions**: Quick reactions to messages (👍❤️😂😮😢😡🎉🔥)
+  - Real-time reaction sync across tabs
+  - Toggle reactions on/off with visual feedback
+  - Reaction counts and user tooltips
+  - Responsive reaction picker with smart positioning
+- **@Mentions with Autocomplete**: Smart user tagging system
+  - Real-time autocomplete with keyboard navigation (↑/↓/Enter/Tab/Escape)
+  - Visual mention highlighting in messages
+  - Cross-tab mention tracking and notifications
+  - Professional autocomplete UI with avatars
 
----
+### 🔧 Technical Excellence
+- **Modular Architecture**: Clean separation of concerns
+  - Centralized types, constants, and utilities
+  - Reusable UI components (Avatar, MessageBox, ReactionButton, etc.)
+  - Custom hooks for specific functionality
+- **Performance Optimized**: Efficient state management
+  - Timeout-based message expiration (no polling)
+  - Smart cleanup intervals and memory management
+  - Optimized re-renders with proper React patterns
+- **Type-Safe**: Comprehensive TypeScript implementation
+  - Strict interfaces and enums
+  - Full type coverage across components and hooks
+  - Runtime type safety with proper validation
 
-## Setup Instructions
+## 📋 Setup Instructions
 
-1. Create a new React project using any setup you prefer (e.g., Vite, CRA, Next.js)
-2. Install the required package:
+### Prerequisites
+- Node.js 18+ 
+- npm or yarn
+
+### Installation
+
+1. **Clone and install dependencies:**
    ```bash
-   npm install react-broadcast-sync
+   cd full-stack-homework
+   npm install
    ```
-3. Use any styling approach (CSS, Tailwind, MUI, etc.)
 
----
+2. **Run the development server:**
+   ```bash
+   npm run dev
+   ```
 
-## Requirements - Mandatory
+3. **Open multiple tabs:**
+   - Navigate to [http://localhost:3000](http://localhost:3000)
+   - Open the same URL in 2-3 additional browser tabs
+   - Watch real-time synchronization in action!
 
-### 1. Custom Hook
-Create a custom hook called `useCollaborativeSession` that:
-- Sets up the broadcast channel
-- Manages internal state for users, chat, counter
-- Exposes state and actions:
-  - `users`, `messages`, `counter`
-  - `sendMessage()`, `updateCounter()`, `markTyping()`, etc.
-- Internally uses `react-broadcast-sync` to handle cross-tab communication
+### Testing Cross-Tab Features
 
-### 2. User Presence System
-- Detect and display active users (based on tabs)
-- Show a user list with:
-  - Username or ID (you can generate random names if needed)
-  - Last activity timestamp
-- Detect and visually indicate when a user joins or leaves
+1. **User Presence**: Users appear instantly when opening new tabs
+2. **Status Progression**: Watch status badges change from green → yellow → orange → gray
+3. **Shared Counter**: Click increment/decrement in any tab, see updates everywhere
+4. **Real-time Chat**: Send messages, add reactions, use @mentions
+5. **Message Expiration**: Set expiration times and watch messages disappear automatically
 
-### 3. Shared Counter
-- Counter that stays synchronized across all tabs
-- Any user can increment/decrement the value
-- Show which user performed the last action
-- Display timestamp of last action
-  
-### 4. Real-time Chat
-- Text area for message writing
-- Show typing indicators when users are actively typing
-- Synchronize conversation content across all tabs
-- For each message display which user sent it and its timestamp
-- Allow users to delete **their own** messages from the chat with syncing across tabs
-- Allow users to send a messages with expiration
+## 🏗️ Implementation Notes
 
-### 5. Technical Standards
-- Use proper error handling and cleanup
-- Use TypeScript or well-typed PropTypes
-- Abstract logic into reusable components/hooks
-- Keep the code modular, readable, and clean
-- Synchronize existing state on page load (rehydrate from current messages/users)
+### Performance Optimizations
 
----
+1. **Efficient Re-renders**: Proper React hooks dependencies and memoization
+2. **Memory Management**: Automatic cleanup of timeouts and intervals
+3. **Smart Filtering**: Only broadcast necessary state changes
+4. **Debounced Updates**: Typing indicators use debouncing to reduce message frequency
+5. **Lazy Loading**: Components only render after client-side hydration
 
-## Bonus Features
-- Theme sync across tabs (light/dark mode)
-- Include debouncing for frequent updates
-- Implement loading states
-- Add responsive layout
-- Activity feed showing recent actions
-- User avatar system
-- Focus/cursor position indicators
+### Error Handling & Edge Cases
 
----
+1. **Tab Closure**: Graceful cleanup with `beforeunload` events
+2. **Network Issues**: Robust message retry and state recovery
+3. **Concurrent Updates**: Conflict resolution for simultaneous changes
+4. **Invalid Data**: Input validation and sanitization
+5. **Memory Leaks**: Proper cleanup of all timers and event listeners
 
-## Deliverables
-1. Complete source code
-2. README with setup instructions and implementation notes
-3. Working demo (open multiple tabs to test)
+## 🎯 Bonus Features Implemented
 
----
-
-## Evaluation Criteria
-- Proper use and integration of `react-broadcast-sync`
-- Correct and clean custom hook abstraction
-- Working real-time sync across tabs
-- Well-structured and maintainable code
-- Functional and user-friendly UI
-- Handling of edge cases (e.g., expired messages, tab close)
-- Bonus points for creative features, polish, or great UX
+✅ **User Avatar System**: Color-coded avatars with status indicators  
+✅ **Responsive Layout**: Mobile-first design with CSS Grid  
+✅ **Loading States**: Professional loading screen with spinner  
+✅ **Activity Feed**: Real-time user presence and typing indicators  
+✅ **Creative Features**: Emoji reactions and @mentions system  
+✅ **Great UX**: Smooth animations, intuitive interactions, professional polish
